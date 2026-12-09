@@ -1,0 +1,38 @@
+﻿@model IEnumerable<HospitalManagement.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Appointments List";
+}
+
+<h2>Appointments List</h2>
+
+<p>
+    <a asp-action="Create">Add New Appointment</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Reason</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.Patient.Name</td>
+                <td>@appointment.Doctor.Name</td>
+                <td>@appointment.AppointmentDate</td>
+                <td>@appointment.Reason</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@appointment.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@appointment.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
