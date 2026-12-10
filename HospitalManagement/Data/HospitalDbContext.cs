@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using HospitalManagement.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace HospitalManagement.Data
 {
-    public class HospitalDbContext : DbContext
+    public class HospitalDbContext : IdentityDbContext
     {
         public HospitalDbContext(DbContextOptions<HospitalDbContext> options) : base(options)
         {

@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using HospitalManagement.Data;
 using HospitalManagement.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace HospitalManagement.Controllers
 {
+    [Authorize]
     public class PatientController : Controller
     {
         private readonly HospitalDbContext _context;
@@ -56,6 +58,7 @@ namespace HospitalManagement.Controllers
             return View(patient);
         }
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(Patient patient)
         {
             _context.Patients.Remove(patient);

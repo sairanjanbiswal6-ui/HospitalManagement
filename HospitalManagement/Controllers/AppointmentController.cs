@@ -3,9 +3,11 @@ using HospitalManagement.Data;
 using HospitalManagement.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace HospitalManagement.Controllers
 {
+    [Authorize]
     public class AppointmentController : Controller
     {
         private readonly HospitalDbContext _context;
@@ -65,6 +67,7 @@ namespace HospitalManagement.Controllers
             return View(appointment);
         }
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(Appointment appointment)
         {
             _context.Appointments.Remove(appointment);
