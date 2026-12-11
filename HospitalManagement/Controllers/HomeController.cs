@@ -1,13 +1,24 @@
-using HospitalManagement.Models;
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using HospitalManagement.Data;
+using HospitalManagement.Models;
 
 namespace HospitalManagement.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly HospitalDbContext _context;
+
+        public HomeController(HospitalDbContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Index()
         {
+            ViewBag.PatientCount = _context.Patients.Count();
+            ViewBag.DoctorCount = _context.Doctors.Count();
+            ViewBag.AppointmentCount = _context.Appointments.Count();
             return View();
         }
 

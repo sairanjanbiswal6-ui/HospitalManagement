@@ -3,6 +3,36 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Hospital Management System</h1>
+    <p class="lead">Patients, Doctors and Appointments — all in one place.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+                <h2>@ViewBag.PatientCount</h2>
+                <p class="card-text">Total Patients</p>
+                <a asp-controller="Patient" asp-action="Index" class="btn btn-light">View Patients</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <h2>@ViewBag.DoctorCount</h2>
+                <p class="card-text">Total Doctors</p>
+                <a asp-controller="Doctor" asp-action="Index" class="btn btn-light">View Doctors</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body text-center">
+                <h2>@ViewBag.AppointmentCount</h2>
+                <p class="card-text">Total Appointments</p>
+                <a asp-controller="Appointment" asp-action="Index" class="btn btn-light">View Appointments</a>
+            </div>
+        </div>
+    </div>
 </div>

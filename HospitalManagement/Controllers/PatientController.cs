@@ -16,10 +16,16 @@ namespace HospitalManagement.Controllers
         }
 
         //Add the Index action method to retrieve and display the list of patients
-        public IActionResult Index()
+        public IActionResult Index(string searchString)
         {
-            var patients = _context.Patients.ToList();
-            return View(patients);
+            var patients = _context.Patients.AsQueryable();
+
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                patients = patients.Where(p => p.Name.Contains(searchString));
+            }
+
+            return View(patients.ToList());
         }
         //Add the Create action methods to display the form and handle form submission
         public IActionResult Create()
